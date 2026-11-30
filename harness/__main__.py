@@ -21,6 +21,7 @@ def main():
     from .project import load_project, write_json
     from .render import ROOT, render
     from .review import accept, compare
+    from .video_gate import check_demo_video
 
     parser = argparse.ArgumentParser(description="Inspect and render portable USD environments.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -56,11 +57,24 @@ def main():
     )
     check.add_argument("--report", type=Path, help="Write the machine-readable audit")
     check.add_argument(
+        "--full-physics",
+        action="store_true",
+        help="Require 100% of visible scene objects to be registered on the physics engine with anti-gaming collider bounds",
+    )
+    check.add_argument(
         "--nvidia",
         type=Path,
         metavar="NEW_DIR",
         help="Also run NVIDIA's default OpenUSD validator; retain JSON and logs here",
     )
+    vid = commands.add_parser(
+        "video-check",
+        help="Verify demo MP4 (>=30fps, >=1920x1080, no slideshow padding, no black end card) and >=120Hz physics trace",
+    )
+    vid.add_argument("video", type=Path)
+    vid.add_argument("--physics-trace", type=Path, help="JSON trace from >=120Hz multi-body physics solver")
+    vid.add_argument("--min-fps", type=float, default=30.0)
+    vid.add_argument("--report", type=Path, required=True)
     draw = commands.add_parser("render", help="Render the selected cases and create a local review gallery")
     draw.add_argument("--backend", choices=("cycles", "storm", "rtx"), default="cycles")
     draw.add_argument("--out", type=Path, help="New output directory (default: timestamped under out/)")
@@ -101,6 +115,13 @@ def main():
             return int(result["status"] != "pass")
         if args.command == "simready":
             return int(not simready(args.assets, args.out))
+        if args.command == "video-check":
+            result = check_demo_video(args.video, args.physics_trace, min_fps=args.min_fps)
+            write_json(args.report, result)
+            print(f"{result['status'].upper()} {args.video.name} · {result['metadata']['width']}x{result['metadata']['height']} · {result['metadata']['fps']} fps")
+            for err in result["errors"]:
+                print(f"  {err}", file=sys.stderr)
+            return int(result["status"] != "pass")
         if args.command == "init":
             template = ROOT / "examples/inspection"
             dest = args.destination.resolve()
@@ -110,7 +131,7 @@ def main():
             print(dest / "scene.toml")
             return 0
         project = load_project(args.project)
-        report = audit(project, args.cases)
+        report = audit(project, args.cases, full_physics=getattr(args, "full_physics", False))
         if args.command == "check" and args.nvidia:
             validate(project, report, args.nvidia)
         for name, case in report["cases"].items():

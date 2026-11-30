@@ -1,8 +1,8 @@
 """Inspect the portable surface terminal actually bound to rendered geometry."""
 
-import math
 from pathlib import Path, PureWindowsPath
 
+import numpy as np
 from PIL import Image
 from pxr import Gf, UsdGeom, UsdShade
 
@@ -202,7 +202,7 @@ def uv_check(prim, name, errors):
     ):
         errors.append(f"{where}: expected populated 2D UVs")
         return
-    if not all(math.isfinite(component) for coord in coords for component in coord):
+    if not np.isfinite(np.asarray(coords)).all():
         errors.append(f"{where}: non-finite UVs")
         return
     origin = coords[0]

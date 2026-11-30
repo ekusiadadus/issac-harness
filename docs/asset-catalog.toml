@@ -1,0 +1,278 @@
+# OpenUSD Asset Selection & Harness Fallback Policy
+#
+# Rule:
+# 1. If a suitable public OpenUSD asset exists (public_openusd = true), resolve from the
+#    gitignored local library (`assets_library/polyhaven_cc0/` or `assets_library/nvidia_isaac_6.2/`).
+# 2. If no public OpenUSD asset exists for the target equipment, domestic JIS dimension, or
+#    close-up physical feature (public_openusd = false), use the SimReady OpenUSD asset authored
+#    and validated inside issac-harness (`examples/...` or `assets_library/harness_authored/`).
+
+schema_version = 1
+
+# ==============================================================================
+# A. Public OpenUSD Available -> Use Public OpenUSD Library (gitignored)
+# ==============================================================================
+
+[assets.hand_truck]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/hand_truck/hand_truck_1k.usdc"
+description = "Industrial two-wheel hand truck (Z-up, 1 m/unit)"
+
+[assets.industrial_storage_cart]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/industrial_storage_cart/industrial_storage_cart_1k.usdc"
+description = "Steel platform storage cart"
+
+[assets.shipping_carton_scanned]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/cardboard_box_01/cardboard_box_01_1k.usdc"
+description = "Photogrammetry closed shipping carton for general pallet/floor clutter"
+
+[assets.plastic_crate]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/plastic_crate_01/plastic_crate_01_1k.usdc"
+description = "Stackable plastic logistics container"
+
+[assets.wooden_crate]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/wooden_crate_01/wooden_crate_01_1k.usdc"
+description = "Heavy wooden shipping crate"
+
+[assets.warehouse_rack]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/worn_metal_rack/worn_metal_rack_1k.usdc"
+description = "Industrial steel storage rack"
+
+[assets.wcs_control_cabinet]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/utility_box_01/utility_box_01_1k.usdc"
+description = "Pillar/wall-mounted industrial WCS/PLC electrical enclosure"
+
+[assets.ceiling_fluorescent_fixture]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/mounted_fluorescent_lights/mounted_fluorescent_lights_1k.usdc"
+description = "Ceiling-mounted industrial twin-tube light fixture"
+
+[assets.overhead_security_camera]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/security_camera_01/security_camera_01_1k.usdc"
+description = "Overhead warehouse monitoring camera"
+
+[assets.warehouse_hdri]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/hdris/empty_warehouse_01_1k.hdr"
+description = "Equirectangular linear Radiance HDRI for indoor warehouse dome lighting"
+
+[assets.simple_warehouse_env]
+public_openusd = true
+provider = "nvidia_isaac_6.2"
+license = "NVIDIA-Omniverse-EULA"
+path = "assets_library/nvidia_isaac_6.2/Isaac/Environments/Simple_Warehouse/warehouse_with_forklifts.usd"
+description = "NVIDIA Isaac Sim 6.2 reference warehouse stage with modular props"
+
+[assets.articulated_forklift_b]
+public_openusd = true
+provider = "nvidia_isaac_6.2"
+license = "NVIDIA-Omniverse-EULA"
+path = "assets_library/nvidia_isaac_6.2/Isaac/Robots/IsaacSim/ForkliftB/forklift_b.usd"
+description = "Articulated industrial forklift (ForkliftB)"
+
+[assets.articulated_forklift_c]
+public_openusd = true
+provider = "nvidia_isaac_6.2"
+license = "NVIDIA-Omniverse-EULA"
+path = "assets_library/nvidia_isaac_6.2/Isaac/Robots/IsaacSim/ForkliftC/forklift_c.usd"
+description = "Articulated reach/counterbalance forklift (ForkliftC)"
+
+[assets.warehouse_amr_iwhub]
+public_openusd = true
+provider = "nvidia_isaac_6.2"
+license = "NVIDIA-Omniverse-EULA"
+path = "assets_library/nvidia_isaac_6.2/Isaac/Robots/Idealworks/iwhub/iw_hub_sensors.usd"
+description = "idealworks iw.hub underride AMR with onboard sensors"
+
+[assets.warehouse_amr_novacarter]
+public_openusd = true
+provider = "nvidia_isaac_6.2"
+license = "NVIDIA-Omniverse-EULA"
+path = "assets_library/nvidia_isaac_6.2/Isaac/Robots/NVIDIA/NovaCarter/nova_carter.usd"
+description = "NVIDIA Nova Carter differential-drive AMR"
+
+[assets.warehouse_amr_o3dyn]
+public_openusd = true
+provider = "nvidia_isaac_6.2"
+license = "NVIDIA-Omniverse-EULA"
+path = "assets_library/nvidia_isaac_6.2/Isaac/Robots/Fraunhofer/O3dyn/o3dyn.usd"
+description = "Fraunhofer O3dyn omnidirectional pallet AMR"
+
+[assets.belt_conveyor]
+public_openusd = true
+provider = "nvidia_isaac_6.2"
+license = "NVIDIA-Omniverse-EULA"
+path = "assets_library/nvidia_isaac_6.2/Isaac/Props/Conveyors/ConveyorBelt_A06.usd"
+description = "Powered flat belt conveyor segment"
+
+[assets.klt_bin]
+public_openusd = true
+provider = "nvidia_isaac_6.2"
+license = "NVIDIA-Omniverse-EULA"
+path = "assets_library/nvidia_isaac_6.2/Isaac/Props/KLT_Bin/small_KLT_visual_collision.usd"
+description = "VDA small KLT modular logistics bin"
+
+[assets.warehouse_worker]
+public_openusd = true
+provider = "nvidia_isaac_6.2"
+license = "NVIDIA-Omniverse-EULA"
+path = "assets_library/nvidia_isaac_6.2/Isaac/People/Characters/male_adult_construction_01_new/male_adult_construction_01_new.usd"
+description = "Safety-vest and helmet industrial worker character"
+
+[assets.quadruped_spot]
+public_openusd = true
+provider = "nvidia_isaac_6.2"
+license = "NVIDIA-Omniverse-EULA"
+path = "assets_library/nvidia_isaac_6.2/Isaac/Robots/BostonDynamics/spot/spot.usd"
+description = "Boston Dynamics Spot quadruped inspection robot"
+
+[assets.quadruped_anymal_d]
+public_openusd = true
+provider = "nvidia_isaac_6.2"
+license = "NVIDIA-Omniverse-EULA"
+path = "assets_library/nvidia_isaac_6.2/Isaac/Robots/ANYbotics/anymal_d/anymal_d.usd"
+description = "ANYbotics ANYmal D industrial inspection quadruped"
+
+[assets.quadruped_unitree_b2]
+public_openusd = true
+provider = "nvidia_isaac_6.2"
+license = "NVIDIA-Omniverse-EULA"
+path = "assets_library/nvidia_isaac_6.2/Isaac/Robots/Unitree/B2/b2.usd"
+description = "Unitree B2 heavy-duty industrial quadruped"
+
+[assets.safety_traffic_cone]
+public_openusd = true
+provider = "nvidia_isaac_6.2"
+license = "NVIDIA-Omniverse-EULA"
+path = "assets_library/nvidia_isaac_6.2/Isaac/Environments/Simple_Warehouse/Props/S_TrafficCone.usd"
+description = "Safety cone for blind-spot and barricade verification"
+
+[assets.concrete_jersey_barrier]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/concrete_road_barrier/concrete_road_barrier_1k.usdc"
+description = "Precast concrete road barrier for haul-road / entrance closure scenarios"
+
+[assets.quarry_boulder]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/boulder_01/boulder_01_1k.usdc"
+description = "Scanned natural rock boulder for quarry muckpiles and earthwork faces"
+
+[assets.quarry_rock_chunk]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/rock_07/rock_07_1k.usdc"
+description = "Scanned rock chunk for excavation and dump loading zones"
+
+[assets.portable_generator]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/portable_generator/portable_generator_1k.usdc"
+description = "Portable field power generator for construction and quarry sites"
+
+[assets.cement_bag]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/cement_bag/cement_bag_1k.usdc"
+description = "Construction mortar/cement bag prop"
+
+[assets.construction_ladder]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/models/ladder_sectioned_01/ladder_sectioned_01_1k.usdc"
+description = "Sectioned aluminum ladder for interior construction floors"
+
+[assets.quarry_hdri]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/hdris/drackenstein_quarry_1k.hdr"
+description = "Open-pit quarry equirectangular Radiance HDRI"
+
+[assets.sunset_glare_hdri]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/hdris/belfast_sunset_1k.hdr"
+description = "Low-elevation western sun / dusk glare Radiance HDRI"
+
+[assets.construction_site_hdri]
+public_openusd = true
+provider = "polyhaven_cc0"
+license = "CC0-1.0"
+path = "assets_library/polyhaven_cc0/hdris/abandoned_construction_1k.hdr"
+description = "Unfinished RC building interior Radiance HDRI for multi-floor construction lift simulation"
+
+# ==============================================================================
+# B. No Public OpenUSD Available -> Use Harness-Authored SimReady Assets
+# ==============================================================================
+
+[assets.inspection_bflute_carton]
+public_openusd = false
+provider = "harness_authored"
+builder = "scripts/build_example.py"
+license = "Apache-2.0"
+path = "examples/inspection/assets/carton/carton.usdc"
+reason = "Public OpenUSD boxes lack 3 mm FEFCO B-flute sinusoidal cut-edge geometry, semi-transparent tape creases, and 10 px/mm EAN-13 close-up barcode print."
+description = "Open packing carton with FEFCO B-flute core, torn tape, scuff, and EAN-13 label"
+
+[assets.handheld_barcode_terminal]
+public_openusd = false
+provider = "harness_authored"
+builder = "scripts/build_example.py"
+license = "Apache-2.0"
+path = "examples/inspection/assets/handset/handset.usdc"
+reason = "No public OpenUSD asset exists for an industrial handheld barcode scanner / mobile inspection terminal."
+description = "Handheld inspection terminal with inset display, camera island, dual lens rings, and matte/standard variants"
+
+[assets.steel_inspection_tray]
+public_openusd = false
+provider = "harness_authored"
+builder = "scripts/build_example.py"
+license = "Apache-2.0"
+path = "examples/inspection/assets/tray/tray.usdc"
+reason = "No public OpenUSD parts/slip tray provides separated 5-collider concave rolled steel rims verified by PhysX rim-rebound trials."
+description = "Brushed steel parts/document tray with 4 independent rim colliders"
+
+[assets.retail_package_family]
+public_openusd = false
+provider = "harness_authored"
+builder = "examples/campaign/families/build.py"
+license = "Apache-2.0"
+path = "examples/campaign/families/retail_package.usda"
+reason = "Demonstrates Z=0 aligned multi-variant USD asset family composition over BOP YCB meshes."
+description = "Variant-selectable retail package USD asset family"

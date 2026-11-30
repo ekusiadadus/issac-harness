@@ -160,6 +160,9 @@ def inspect_rigid_bodies(stage, errors):
         if not prim.HasAPI(UsdPhysics.RigidBodyAPI):
             continue
         path = str(prim.GetPath())
+        rb = UsdPhysics.RigidBodyAPI(prim)
+        if rb.GetRigidBodyEnabledAttr().Get() is False:
+            errors.append(f"{path}: physics:rigidBodyEnabled=False is forbidden; keep authored rigid bodies enabled")
         mass = UsdPhysics.MassAPI(prim).GetMassAttr().Get() if prim.HasAPI(UsdPhysics.MassAPI) else None
         colliders = [str(child.GetPath()) for child in Usd.PrimRange(prim) if child.HasAPI(UsdPhysics.CollisionAPI)]
         if mass is None or not math.isfinite(mass) or mass <= 0:
@@ -173,7 +176,7 @@ def inspect_rigid_bodies(stage, errors):
     return bodies
 
 
-def audit_case(project, path, image_cache, hashes):
+def audit_case(project, path, image_cache, hashes, full_physics=False):
     errors = []
     result = {
         "stage": path.relative_to(project.root).as_posix(),
@@ -247,19 +250,25 @@ def audit_case(project, path, image_cache, hashes):
             for obj, surface, tol in project.supports
         ]
         result["rigid_bodies"] = inspect_rigid_bodies(stage, errors)
+        if full_physics or getattr(project, "full_physics", False):
+            from .full_physics import audit_full_physics
+            result["full_physics"] = audit_full_physics(stage, errors)
     except (Tf.ErrorException, OSError, ValueError) as exc:
         errors.append(str(exc).strip())
     result["status"] = "fail" if errors else "pass"
     return result
 
 
-def audit(project, selected=None):
+def audit(project, selected=None, full_physics=False):
     names = selected or list(project.cases)
     for name in names:
         if name not in project.cases:
             raise ValueError(f"Unknown case {name!r}. Available: {', '.join(project.cases)}")
     image_cache, hashes = {}, {}
-    cases = {name: audit_case(project, project.cases[name], image_cache, hashes) for name in names}
+    cases = {
+        name: audit_case(project, project.cases[name], image_cache, hashes, full_physics=full_physics)
+        for name in names
+    }
     return {
         "project": project.name,
         "status": "fail" if any(c["errors"] for c in cases.values()) else "pass",

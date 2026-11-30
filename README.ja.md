@@ -90,11 +90,12 @@ Replicator の生の数値 ID はプロセス間で変わり得るため、ク�
 | コマンド / スクリプト | 実行環境 | 検査・出力する内容 |
 |---|---|---|
 | `harness init scenes/my-cell` | CPU | サンプルシーン一式（USD・`scene.toml`・CC0 テクスチャ・出典台帳）を新ディレクトリへ複製 |
-| `harness check <dir> [--nvidia out]` | CPU | 参照切れ、材質バインド、色空間、法線復号、UV、カメラ 1/10 単位、水平支持面ギャップ、公式 `usd-validation-nvidia 1.23.0` |
+| `harness check <dir> [--full-physics] [--nvidia out]` | CPU | 参照切れ、材質バインド、色空間、法線復号、UV、カメラ 1/10 単位、水平支持面ギャップ、**全可視物体の物理エンジン搭載＆コライダー体積カバー率（80%以上）・実厚曲面ガラス検査（`--full-physics`）**、公式 `usd-validation-nvidia 1.23.0` |
+| `harness video-check <video.mp4> [--physics-trace trace.json]` | CPU | **デモ動画品質ゲート（`>= 30 fps`、`>= 1920×1080`、静止画水増し禁止、末尾の黒画面免責カード禁止、`>= 120 Hz` 多体・関節物理トレース照合）** |
 | `harness simready <asset.usdc>` | CPU | 公式 SimReady Robotics-Prop 5.0.0 検査 |
-| `harness render --backend cycles\|storm\|rtx` | CPU / RTX | 同一 `scene.toml` からの全景・接写描画、輝度統計、EAN-13 復号、比較用 `index.html` / `review.md` |
+| `harness render --backend cycles\|storm\|rtx` | CPU / RTX | 同一 `scene.toml` からの全景・接写描画、4K HDRI 空反射、輝度統計、EAN-13 復号、比較用 `index.html` / `review.md` |
 | `harness accept <review-dir>` | CPU | 参照写真、画像 SHA-256、全行の目視所見・合否記入を照合（空欄は `exit 1`） |
-| `runtime/lab_smoke.py` | Linux RTX | Isaac Lab v3.0.0（PhysX）で剛体を落下させ、支持面高さ差と静定速度を JSON 出力 |
+| `runtime/full_scene_physx.py` / `runtime/lab_smoke.py` | Linux RTX | Isaac Lab v3.0.0（PhysX `>= 120 Hz`）でシーン全剛体・全関節テンソルビュー登録と落下静定・非貫通を検証 |
 | `harness campaign ...` | CPU / RTX | 計画作成、シャード撮影、再撮影比較、TUM レンズ歪み適用、実写 RGB-D 比較、検出転移評価、最終 `release` 判定 |
 
 ---
@@ -102,6 +103,7 @@ Replicator の生の数値 ID はプロセス間で変わり得るため、ク�
 ## ドキュメント
 
 - [環境制作と画質レビュー](docs/authoring.md)
+- [アセット管理と公開OpenUSD／ハーネス制作資産の使い分け](docs/asset-catalog.md)（[`docs/asset-catalog.toml`](docs/asset-catalog.toml)）
 - [キャンペーンの制作・評価](docs/campaigns.md)
 - [局所デカールと教師ラベル不変性試験](docs/surface-marks.md)
 - [テクスチャ実寸密度の測定](docs/texture-scale.md)

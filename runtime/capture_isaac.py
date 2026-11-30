@@ -43,6 +43,8 @@ def parse_args(argv=None):
     parser.add_argument("--warmup-frames", type=positive_int, default=32)
     parser.add_argument("--rt-subframes", type=positive_int, default=8)
     parser.add_argument("--max-bounces", type=positive_int, default=4)
+    parser.add_argument("--use-authored-exposure", action="store_true",
+                        help="Keep each camera's authored exposure compensation")
     args = parser.parse_args(argv)
     args.scene = args.scene.resolve()
     args.output_dir = args.output_dir.resolve()
@@ -286,7 +288,11 @@ def capture(args, app):
         prim = stage.GetPrimAtPath(path)
         if not prim.IsValid() or not prim.IsActive() or not prim.IsA(UsdGeom.Camera):
             raise RuntimeError(f"missing or non-camera prim for {name}: {path}")
-        configure_camera_exposure(UsdGeom.Camera(prim))
+        camera = UsdGeom.Camera(prim)
+        compensation = camera.GetExposureAttr().Get() if args.use_authored_exposure else None
+        configure_camera_exposure(camera)
+        if compensation is not None:
+            camera.GetExposureAttr().Set(compensation)
 
     settings = carb.settings.get_settings()
     settings.set("/app/player/playSimulations", False)

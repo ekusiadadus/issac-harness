@@ -33,6 +33,7 @@ class Project:
     views: dict[str, View]
     supports: list[tuple[str, str, float]]
     uniform: dict[str, dict[str, str]]
+    full_physics: bool = False
 
 
 def inside(root, value):
@@ -126,6 +127,9 @@ def load_project(path):
             )
         ):
             raise ValueError(f"{path_name}: document why diffuseColor or normal can be uniform")
+    full_physics = cfg.get("full_physics", False)
+    if not isinstance(full_physics, bool):
+        raise TypeError("full_physics must be a boolean")
     return Project(
         str(cfg.get("name", root.name)),
         root,
@@ -135,6 +139,7 @@ def load_project(path):
         parsed,
         supports,
         uniform,
+        full_physics,
     )
 
 

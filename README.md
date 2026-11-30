@@ -39,7 +39,7 @@ Open `out/first-review/index.html` to inspect full-resolution overview and close
 
 ## Silent Failure Modes Caught by This Harness
 
-Every check in `harness/` and rule in [`AGENTS.md`](AGENTS.md) exists because an authoring script or coding agent hit a concrete silent failure mode:
+The authoring rules in [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), and [`GEMINI.md`](GEMINI.md) define requirements for real-scale geometry, PBR materials, full-scene physics (`--full-physics`), and demo videos (`harness video-check`, at least 30 fps and 1920×1080). The following checks address concrete failures found during scene authoring.
 
 1. **100× lens and filmback typos that preserve field of view**
    OpenUSD (`UsdGeomCamera`) stores `focalLength` and `horizontalAperture` in **tenths of a scene unit** (`0.58` and `0.36` for a 58 mm lens on a 36 mm gate when `metersPerUnit = 1`). Multiplying both by 100 yields the exact same framing in the viewport while breaking depth of field and camera calibration. `harness check` cross-checks USD attributes against declared `focal_length_mm` specs.
@@ -102,6 +102,7 @@ Because raw Replicator numeric IDs can vary across processes and native tight bo
 ## Documentation
 
 - [Authoring & Visual Review Guide](docs/authoring.md)
+- [OpenUSD Asset Catalog & Harness Fallback Policy](docs/asset-catalog.md) ([`docs/asset-catalog.toml`](docs/asset-catalog.toml))
 - [Dataset Campaigns & Qualification](docs/campaigns.md)
 - [Localized Surface Marks & Label Invariance](docs/surface-marks.md)
 - [World-Space Texel Density Checks](docs/texture-scale.md)
